@@ -132,7 +132,8 @@
 
   <!-- Output Assets -->
   <ItemGroup>
-    <None Update="Localization\*.xaml">
+    <Page Remove="Localization\*.xaml" />
+    <None Include="Localization\*.xaml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="extension.yaml">

@@ -25,7 +25,7 @@ namespace PlayerActivities.Controls
         protected override IDataContext controlDataContext
         {
             get => ControlDataContext;
-            set => ControlDataContext = (PluginActivitiesDataContext)controlDataContext;
+            set => ControlDataContext = (PluginActivitiesDataContext)value;
         }
 
 

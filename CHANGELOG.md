@@ -11,6 +11,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+### Fixed
+- **Missing Plugin Localizations in Build**: Excluded `Localization\*.xaml` from WPF `<Page>` auto-globbing in `PlayerActivities.csproj` so `en_US.xaml` and all translations are properly copied to build output and `.pext` packages.
+- **StackOverflow in `SteamApi.GetGameInfos`**: Fixed infinite self-recursion in `SteamApi.GetGameInfos(string, AccountInfos)` by delegating to `GetGameInfos(id, accountInfos, false)`.
+- **Broken Setter in `PluginActivities`**: Fixed `controlDataContext` setter referencing its own getter instead of `value`.
+- **Steam Store Caching & 429 Backoff**: Extended `SteamApi.GetAppDetails` cache to 7 days (`10080` min) and replaced the 10-retry (~18-minute) recursive loop with a bounded 3-attempt adaptive backoff (`1200ms` base, `15s`/`30s` on 429).
+- **Version Supersedes Legacy 1.2.1**: Bumped version to `1.2.2`.
+
 ## [1.2.0] - 2026-10-07
 
 ### Added

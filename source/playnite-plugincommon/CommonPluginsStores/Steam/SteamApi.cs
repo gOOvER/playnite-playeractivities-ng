@@ -466,7 +466,7 @@ namespace CommonPluginsStores.Steam
         /// <returns></returns>
         public override GameInfos GetGameInfos(string id, AccountInfos accountInfos)
         {
-            return GetGameInfos(id, accountInfos);
+            return GetGameInfos(id, accountInfos, false);
         }
 
         private GameInfos GetGameInfos(string id, AccountInfos accountInfos, bool minimalInfos = false)
@@ -910,34 +910,35 @@ namespace CommonPluginsStores.Steam
         public StoreAppDetailsResult GetAppDetails(uint appId, int retryCount)
         {
             string cachePath = Path.Combine(PathAppsData, $"{appId}.json");
-            StoreAppDetailsResult storeAppDetailsResult = LoadData<StoreAppDetailsResult>(cachePath, 1440);
+            StoreAppDetailsResult storeAppDetailsResult = LoadData<StoreAppDetailsResult>(cachePath, 10080);
 
             if (storeAppDetailsResult == null)
             {
-                Thread.Sleep(1000); // Prevent http 429
+                const int maxAttempts = 3;
                 string url = string.Format(UrlApiGameDetails, appId, CodeLang.GetSteamLang(Locale));
-                string response = Web.DownloadStringData(url).GetAwaiter().GetResult();
+                for (int attempt = 0; attempt < maxAttempts; attempt++)
+                {
+                    Thread.Sleep(attempt == 0 ? 1200 : 15000 * attempt);
+                    string response = Web.DownloadStringData(url).GetAwaiter().GetResult();
 
-                if (Serialization.TryFromJson(response, out Dictionary<string, StoreAppDetailsResult> parsedData) &&
-                    parsedData != null && parsedData.TryGetValue(appId.ToString(), out storeAppDetailsResult) &&
-                    storeAppDetailsResult != null)
-                {
-                    SaveData(cachePath, storeAppDetailsResult);
-                }
-                else
-                {
-                    if (response.Length < 25 && retryCount < 11)
+                    if (!string.IsNullOrEmpty(response) &&
+                        Serialization.TryFromJson(response, out Dictionary<string, StoreAppDetailsResult> parsedData) &&
+                        parsedData != null && parsedData.TryGetValue(appId.ToString(), out storeAppDetailsResult) &&
+                        storeAppDetailsResult != null)
                     {
-                        Thread.Sleep(20000 * retryCount);
-                        Logger.Warn($"Api limit for Steam with {appId} - {retryCount}");
-                        retryCount++;
-                        return GetAppDetails(appId, retryCount);
+                        SaveData(cachePath, storeAppDetailsResult);
+                        break;
                     }
-                    else if (retryCount == 10)
+
+                    if (string.IsNullOrEmpty(response) || response.Length < 25)
                     {
-                        Logger.Warn($"Api limit exced for Steam with {appId}");
+                        Logger.Warn($"Api limit for Steam with {appId} - attempt {attempt + 1}/{maxAttempts}");
                     }
-                    return null;
+                    else
+                    {
+                        Logger.Warn($"Api limit exceeded for Steam with {appId}");
+                        return null;
+                    }
                 }
             }
 
