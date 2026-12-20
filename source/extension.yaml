@@ -1,5 +1,5 @@
 Id: playnite-playeractivities-plugin
-Name: PlayerActivities
+Name: PlayerActivities Reforged
 Author: Lacro59
 Version: 1.2.2
 Module: PlayerActivities.dll
@@ -7,9 +7,9 @@ Type: GenericPlugin
 Icon: icon.png
 Links:
   - Name: Github
-    Url: https://github.com/gOOvER/playnite-playeractivities-ng
+    Url: https://github.com/NiteForge/PlayerActivities
   - Name: Issues Tracker
-    Url: https://github.com/gOOvER/playnite-playeractivities-ng/issues
+    Url: https://github.com/NiteForge/PlayerActivities/issues
   - Name: Translate
     Url: https://crowdin.com/project/playnite-extensions
   - Name: Ko-fi (Tips and Donations)
