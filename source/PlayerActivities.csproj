@@ -71,7 +71,7 @@
     <PackageReference Include="SteamKit2" Version="1.8.3" />
     <PackageReference Include="System.IO.Abstractions" Version="2.1.0.227" />
     <PackageReference Include="System.Runtime.CompilerServices.Unsafe" Version="6.0.0" />
-    <PackageReference Include="YamlDotNet" Version="5.4.0" />
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
   </ItemGroup>
 
   <!-- Explicit includes from playnite-plugincommon/CommonPluginsControls -->
